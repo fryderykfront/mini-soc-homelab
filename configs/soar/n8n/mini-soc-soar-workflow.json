@@ -1,0 +1,134 @@
+{
+  "name": "Mini-SOC SOAR — Alert Enrichment & Active Containment",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mini-soc-alert",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-in",
+      "name": "Wazuh / SOAR Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "=https://www.virustotal.com/api/v3/ip_addresses/{{ $json.src_ip }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "id": "node-vt-enrich",
+      "name": "Enrich IP (VirusTotal)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 180]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.abuseipdb.com/api/v2/check?ipAddress={{ $json.src_ip }}&maxAgeInDays=90",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "id": "node-abuseipdb-enrich",
+      "name": "Enrich IP (AbuseIPDB)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 420]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.severity }}",
+              "operation": "regex",
+              "value2": "^(high|critical)$"
+            }
+          ]
+        }
+      },
+      "id": "node-severity-gate",
+      "name": "High/Critical Severity?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [780, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://soar-engine:8090/containment/block-ip",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"ip\": \"{{ $json.src_ip }}\", \"reason\": \"n8n SOAR auto-containment: {{ $json.rule_name }}\", \"alert_id\": \"{{ $json.alert_id }}\"}"
+      },
+      "id": "node-active-contain",
+      "name": "Trigger Active Containment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1040, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL || 'http://soar-engine:8090/webhooks/sink' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"text\": \"[Mini-SOC {{ $json.severity }}] {{ $json.rule_name }} | IP: {{ $json.src_ip }} | MITRE: {{ $json.mitre_techniques }}\"}"
+      },
+      "id": "node-notify-soc",
+      "name": "Notify SOC Channel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1040, 400]
+    }
+  ],
+  "connections": {
+    "Wazuh / SOAR Webhook": {
+      "main": [
+        [
+          { "node": "Enrich IP (VirusTotal)", "type": "main", "index": 0 },
+          { "node": "Enrich IP (AbuseIPDB)", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Enrich IP (VirusTotal)": {
+      "main": [
+        [
+          { "node": "High/Critical Severity?", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Enrich IP (AbuseIPDB)": {
+      "main": [
+        [
+          { "node": "High/Critical Severity?", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "High/Critical Severity?": {
+      "main": [
+        [
+          { "node": "Trigger Active Containment", "type": "main", "index": 0 },
+          { "node": "Notify SOC Channel", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Notify SOC Channel", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "mini-soc-soar-v1"
+}

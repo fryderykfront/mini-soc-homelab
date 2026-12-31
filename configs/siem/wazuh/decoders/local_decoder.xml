@@ -1,0 +1,10 @@
+<!-- Mini-SOC Home Lab — Custom Wazuh Decoders -->
+<decoder name="honeytoken-sentinel">
+  <prematch>^honeytoken-sentinel:</prematch>
+</decoder>
+
+<decoder name="honeytoken-sentinel-fields">
+  <parent>honeytoken-sentinel</parent>
+  <regex>event_type=(\S+) token_id=(\S+) srcip=(\S+) user_agent="([^"]+)"</regex>
+  <order>event_type, token_id, srcip, user_agent</order>
+</decoder>

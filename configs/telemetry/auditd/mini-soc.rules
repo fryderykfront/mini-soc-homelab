@@ -1,0 +1,33 @@
+## Mini-SOC Home Lab — Linux auditd Rules
+## Maps endpoint telemetry to MITRE ATT&CK for Wazuh ingestion.
+
+# Remove any existing rules
+-D
+
+# Increase buffer size to prevent dropped events under load
+-b 8192
+
+# Failure mode: 1 = printk
+-f 1
+
+# --- Credential Access (T1003.008 /etc/passwd & /etc/shadow) ---
+-w /etc/shadow -p rwa -k cred_shadow_access
+-w /etc/gshadow -p rwa -k cred_shadow_access
+-w /etc/passwd -p wa -k cred_passwd_modify
+-w /etc/sudoers -p wa -k priv_sudoers_modify
+-w /etc/sudoers.d/ -p wa -k priv_sudoers_modify
+
+# --- Persistence (T1053.003 Cron, T1543.002 Systemd, T1098.004 SSH Keys) ---
+-w /etc/crontab -p wa -k persist_cron
+-w /etc/cron.d/ -p wa -k persist_cron
+-w /var/spool/cron/ -p wa -k persist_cron
+-w /etc/systemd/system/ -p wa -k persist_systemd
+-w /root/.ssh/authorized_keys -p wa -k persist_ssh_keys
+
+# --- Execution & LOLBins (T1059.004 Unix Shell) ---
+-a always,exit -F arch=b64 -S execve -k exec_command
+-a always,exit -F arch=b32 -S execve -k exec_command
+
+# --- Defense Evasion (T1070.002 Clear Linux Logs) ---
+-w /var/log/auth.log -p wa -k evasion_log_tamper
+-w /var/log/audit/ -p wa -k evasion_log_tamper

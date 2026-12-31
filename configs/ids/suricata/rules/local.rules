@@ -1,0 +1,16 @@
+# Mini-SOC Home Lab — Custom Suricata IDS Rules (MITRE ATT&CK Mapped)
+
+# T1595.002 — Automated Vulnerability / Recon Scanner User-Agent
+alert http any any -> $HOME_NET any (msg:"MINI-SOC RECON Automated Vulnerability Scanner Detected (Nuclei/Nikto/SQLMap)"; flow:to_server,established; http.user_agent; pcre:"/(nuclei|nikto|sqlmap|masscan|gobuster|ffuf)/i"; classtype:attempted-recon; metadata:mitre_tactic_id TA0043, mitre_technique_id T1595.002; sid:900001; rev:1;)
+
+# T1595.001 — High-Rate TCP SYN Port Scan
+alert tcp any any -> $HOME_NET any (msg:"MINI-SOC RECON High-Rate TCP SYN Port Scan"; flags:S,12; threshold:type both, track by_src, count 25, seconds 10; classtype:attempted-recon; metadata:mitre_tactic_id TA0043, mitre_technique_id T1595.001; sid:900002; rev:1;)
+
+# T1071.004 — Potential DNS Tunneling (Long Encoded Subdomain Query)
+alert dns any any -> any 53 (msg:"MINI-SOC C2 Potential DNS Tunneling Long Subdomain Query"; dns.query; content:"."; pcre:"/^[a-zA-Z0-9_-]{36,}\.[a-zA-Z0-9.-]+$/"; classtype:trojan-activity; metadata:mitre_tactic_id TA0011, mitre_technique_id T1071.004; sid:900003; rev:1;)
+
+# T1059.004 — Outbound Interactive Bash Reverse Shell Payload
+alert tcp $HOME_NET any -> any any (msg:"MINI-SOC EXEC Possible Interactive Shell Traffic Over Raw TCP"; flow:established; content:"/bin/sh"; nocase; content:"uid="; distance:0; within:128; classtype:shellcode-detect; metadata:mitre_tactic_id TA0002, mitre_technique_id T1059.004; sid:900004; rev:1;)
+
+# T1552.001 — Honeytoken Canary Endpoint Access
+alert http any any -> $HOME_NET any (msg:"MINI-SOC HONEYTOKEN Decoy Admin/Env Canary Accessed"; flow:to_server,established; http.uri; pcre:"/(\.env\.bak|\/api\/v1\/internal\/canary|\/admin\/debug-secrets)/i"; classtype:policy-violation; metadata:mitre_tactic_id TA0006, mitre_technique_id T1552.001; sid:900005; rev:1;)

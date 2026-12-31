@@ -1,0 +1,24 @@
+<!-- Snippet to include in Wazuh Manager /var/ossec/etc/ossec.conf -->
+<ossec_config>
+  <!-- Forward Suricata EVE JSON logs into Wazuh Manager -->
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/suricata/eve.json</location>
+  </localfile>
+
+  <!-- Forward high-severity alerts (level >= 7) to Mini-SOC SOAR Webhook -->
+  <integration>
+    <name>custom-mini-soc-soar</name>
+    <hook_url>http://soar-engine:8090/webhooks/wazuh</hook_url>
+    <level>7</level>
+    <alert_format>json</alert_format>
+  </integration>
+
+  <!-- Active Response: Automated firewall-drop on level >= 10 -->
+  <active-response>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <level>10</level>
+    <timeout>3600</timeout>
+  </active-response>
+</ossec_config>

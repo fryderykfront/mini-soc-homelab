@@ -1,0 +1,519 @@
+{
+  "generated_at": "2026-12-31T13:17:28.816225+00:00",
+  "metrics": {
+    "total_scenarios": 12,
+    "true_positives": 8,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positive_rate": 0.0,
+    "avg_alert_latency_ms": 0.027,
+    "mttd_ms": 0.027,
+    "mttc_ms": 33.933
+  },
+  "containment_summary": {
+    "blocked_ips": [
+      {
+        "ip": "198.51.100.99",
+        "reason": "SOAR auto-block: Mini-SOC: Honeytoken Canary Triggered (T1552.001)",
+        "blocked_at": "2026-12-31T13:17:28.811428+00:00"
+      },
+      {
+        "ip": "198.51.100.42",
+        "reason": "SOAR auto-block: Mini-SOC: Scheduled Task / Cron Persistence Modification (T1053.003)",
+        "blocked_at": "2026-12-31T13:17:28.803718+00:00"
+      },
+      {
+        "ip": "192.0.2.155",
+        "reason": "SOAR auto-block: MINI-SOC C2 Potential DNS Tunneling Long Subdomain Query (T1071.004)",
+        "blocked_at": "2026-12-31T13:17:28.799209+00:00"
+      },
+      {
+        "ip": "203.0.113.77",
+        "reason": "SOAR auto-block: MINI-SOC RECON Automated Vulnerability Scanner Detected (T1595.002)",
+        "blocked_at": "2026-12-31T13:17:28.753150+00:00"
+      }
+    ],
+    "disabled_accounts": [
+      {
+        "username": "jdoe",
+        "hostname": "win-ws-04",
+        "reason": "SOAR account containment for Mini-SOC: Credential Dumping Attempt Detected",
+        "disabled_at": "2026-12-31T13:17:28.790392+00:00"
+      },
+      {
+        "username": "dev_operator",
+        "hostname": "app-srv-01",
+        "reason": "SOAR account containment for Mini-SOC: Credential Dumping Attempt Detected",
+        "disabled_at": "2026-12-31T13:17:28.778129+00:00"
+      }
+    ],
+    "isolated_hosts": [
+      {
+        "hostname": "app-srv-01",
+        "reason": "Multi-stage kill chain detected (T1003.001, T1003.008, T1053.003, T1059.004, T1110.001)",
+        "isolated_at": "2026-12-31T13:17:28.807942+00:00"
+      },
+      {
+        "hostname": "win-ws-04",
+        "reason": "Multi-stage kill chain detected (T1003.001, T1003.008, T1059.004, T1110.001)",
+        "isolated_at": "2026-12-31T13:17:28.795122+00:00"
+      }
+    ]
+  },
+  "correlated_incidents": [
+    {
+      "incident_id": "inc-bfb98c82",
+      "title": "Multi-Stage Intrusion from 198.51.100.42 (Credential Access -> Execution -> Persistence)",
+      "attacker_ip": "198.51.100.42",
+      "severity": "critical",
+      "status": "contained",
+      "mitre_tactics": [
+        "Credential Access",
+        "Execution",
+        "Persistence"
+      ],
+      "mitre_techniques": [
+        "T1003.001",
+        "T1003.008",
+        "T1053.003",
+        "T1059.004",
+        "T1110.001"
+      ],
+      "alert_ids": [
+        "alt-b0625f4a26",
+        "alt-b8363e2df9",
+        "alt-08ac2432f2",
+        "alt-aad946d241",
+        "alt-cb20d80d68"
+      ],
+      "containment_actions": [
+        {
+          "action_id": "act-d2b9f7b9",
+          "action_type": "block_ip",
+          "target": "198.51.100.42",
+          "status": "executed",
+          "reason": "SOAR auto-block: Mini-SOC: Scheduled Task / Cron Persistence Modification (T1053.003)",
+          "executed_at": "2026-12-31T13:17:28.803869Z"
+        },
+        {
+          "action_id": "act-5c4d6880",
+          "action_type": "create_case",
+          "target": "alt-cb20d80d68",
+          "status": "executed",
+          "reason": "Opened SOC triage case for HIGH alert",
+          "executed_at": "2026-12-31T13:17:28.804912Z"
+        },
+        {
+          "action_id": "act-5389143a",
+          "action_type": "isolate_host",
+          "target": "app-srv-01",
+          "status": "executed",
+          "reason": "Multi-stage kill chain detected (T1003.001, T1003.008, T1053.003, T1059.004, T1110.001)",
+          "executed_at": "2026-12-31T13:17:28.808090Z"
+        }
+      ],
+      "first_event_time": "2026-12-31T13:17:28.756590Z",
+      "created_at": "2026-12-31T13:17:28.802670Z",
+      "contained_at": "2026-12-31T13:17:28.809190Z",
+      "mttd_ms": 46.08,
+      "mttc_ms": 52.6
+    },
+    {
+      "incident_id": "inc-1395a120",
+      "title": "Multi-Stage Intrusion from 198.51.100.42 (Credential Access -> Execution)",
+      "attacker_ip": "198.51.100.42",
+      "severity": "critical",
+      "status": "contained",
+      "mitre_tactics": [
+        "Credential Access",
+        "Execution"
+      ],
+      "mitre_techniques": [
+        "T1003.001",
+        "T1003.008",
+        "T1059.004",
+        "T1110.001"
+      ],
+      "alert_ids": [
+        "alt-b0625f4a26",
+        "alt-b8363e2df9",
+        "alt-08ac2432f2",
+        "alt-aad946d241"
+      ],
+      "containment_actions": [
+        {
+          "action_id": "act-5fc6077c",
+          "action_type": "block_ip",
+          "target": "198.51.100.42",
+          "status": "executed",
+          "reason": "SOAR auto-block: Mini-SOC: Credential Dumping Attempt Detected (T1003.001)",
+          "executed_at": "2026-12-31T13:17:28.787213Z"
+        },
+        {
+          "action_id": "act-8932611d",
+          "action_type": "disable_account",
+          "target": "jdoe@win-ws-04",
+          "status": "executed",
+          "reason": "SOAR account containment for Mini-SOC: Credential Dumping Attempt Detected",
+          "executed_at": "2026-12-31T13:17:28.790527Z"
+        },
+        {
+          "action_id": "act-5e5300e8",
+          "action_type": "create_case",
+          "target": "alt-aad946d241",
+          "status": "executed",
+          "reason": "Opened SOC triage case for CRITICAL alert",
+          "executed_at": "2026-12-31T13:17:28.791475Z"
+        },
+        {
+          "action_id": "act-769c7827",
+          "action_type": "isolate_host",
+          "target": "win-ws-04",
+          "status": "executed",
+          "reason": "Multi-stage kill chain detected (T1003.001, T1003.008, T1059.004, T1110.001)",
+          "executed_at": "2026-12-31T13:17:28.795277Z"
+        }
+      ],
+      "first_event_time": "2026-12-31T13:17:28.756590Z",
+      "created_at": "2026-12-31T13:17:28.785550Z",
+      "contained_at": "2026-12-31T13:17:28.796495Z",
+      "mttd_ms": 28.96,
+      "mttc_ms": 39.905
+    },
+    {
+      "incident_id": "inc-e962e72f",
+      "title": "Multi-Stage Intrusion from 198.51.100.42 (Credential Access -> Execution)",
+      "attacker_ip": "198.51.100.42",
+      "severity": "critical",
+      "status": "contained",
+      "mitre_tactics": [
+        "Credential Access",
+        "Execution"
+      ],
+      "mitre_techniques": [
+        "T1003.008",
+        "T1059.004",
+        "T1110.001"
+      ],
+      "alert_ids": [
+        "alt-b0625f4a26",
+        "alt-b8363e2df9",
+        "alt-08ac2432f2"
+      ],
+      "containment_actions": [
+        {
+          "action_id": "act-425e8b0e",
+          "action_type": "block_ip",
+          "target": "198.51.100.42",
+          "status": "executed",
+          "reason": "SOAR auto-block: Mini-SOC: Credential Dumping Attempt Detected (T1003.008)",
+          "executed_at": "2026-12-31T13:17:28.776827Z"
+        },
+        {
+          "action_id": "act-b1f10e41",
+          "action_type": "disable_account",
+          "target": "dev_operator@app-srv-01",
+          "status": "executed",
+          "reason": "SOAR account containment for Mini-SOC: Credential Dumping Attempt Detected",
+          "executed_at": "2026-12-31T13:17:28.778267Z"
+        },
+        {
+          "action_id": "act-8636fabd",
+          "action_type": "create_case",
+          "target": "alt-08ac2432f2",
+          "status": "executed",
+          "reason": "Opened SOC triage case for CRITICAL alert",
+          "executed_at": "2026-12-31T13:17:28.779200Z"
+        },
+        {
+          "action_id": "act-e2461df0",
+          "action_type": "isolate_host",
+          "target": "app-srv-01",
+          "status": "executed",
+          "reason": "Multi-stage kill chain detected (T1003.008, T1059.004, T1110.001)",
+          "executed_at": "2026-12-31T13:17:28.782459Z"
+        }
+      ],
+      "first_event_time": "2026-12-31T13:17:28.756590Z",
+      "created_at": "2026-12-31T13:17:28.774666Z",
+      "contained_at": "2026-12-31T13:17:28.784179Z",
+      "mttd_ms": 18.076,
+      "mttc_ms": 27.589
+    },
+    {
+      "incident_id": "inc-6162265f",
+      "title": "Multi-Stage Intrusion from 198.51.100.42 (Credential Access -> Execution)",
+      "attacker_ip": "198.51.100.42",
+      "severity": "critical",
+      "status": "contained",
+      "mitre_tactics": [
+        "Credential Access",
+        "Execution"
+      ],
+      "mitre_techniques": [
+        "T1059.004",
+        "T1110.001"
+      ],
+      "alert_ids": [
+        "alt-b0625f4a26",
+        "alt-b8363e2df9"
+      ],
+      "containment_actions": [
+        {
+          "action_id": "act-678fd50e",
+          "action_type": "block_ip",
+          "target": "198.51.100.42",
+          "status": "executed",
+          "reason": "SOAR auto-block: Mini-SOC: Suspicious Reverse Shell or Encoded Command Execution (T1059.004)",
+          "executed_at": "2026-12-31T13:17:28.764224Z"
+        },
+        {
+          "action_id": "act-0d3d8e6a",
+          "action_type": "create_case",
+          "target": "alt-b8363e2df9",
+          "status": "executed",
+          "reason": "Opened SOC triage case for CRITICAL alert",
+          "executed_at": "2026-12-31T13:17:28.765589Z"
+        },
+        {
+          "action_id": "act-10a3d183",
+          "action_type": "isolate_host",
+          "target": "app-srv-01",
+          "status": "executed",
+          "reason": "Multi-stage kill chain detected (T1059.004, T1110.001)",
+          "executed_at": "2026-12-31T13:17:28.770521Z"
+        }
+      ],
+      "first_event_time": "2026-12-31T13:17:28.756590Z",
+      "created_at": "2026-12-31T13:17:28.763150Z",
+      "contained_at": "2026-12-31T13:17:28.772229Z",
+      "mttd_ms": 6.56,
+      "mttc_ms": 15.639
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "ATK-01",
+      "name": "Automated Vulnerability Recon (Nuclei Scanner)",
+      "expected_detection": true,
+      "detected": true,
+      "outcome": "TP",
+      "mitre_tactic": "Reconnaissance",
+      "mitre_technique": "T1595.002",
+      "source": "suricata",
+      "rule_id": "900001",
+      "severity": "high",
+      "latency_ms": 0.048,
+      "enrichment_reputation": "malicious",
+      "containment_actions": [
+        "block_ip:203.0.113.77 (executed)",
+        "create_case:alt-c09d94e90d (executed)"
+      ],
+      "notes": "Simulated automated scanner probing web endpoints."
+    },
+    {
+      "scenario_id": "ATK-02",
+      "name": "SSH Brute-Force Burst (Stage 1 of Kill Chain)",
+      "expected_detection": true,
+      "detected": true,
+      "outcome": "TP",
+      "mitre_tactic": "Credential Access",
+      "mitre_technique": "T1110.001",
+      "source": "wazuh",
+      "rule_id": "100101",
+      "severity": "high",
+      "latency_ms": 0.015,
+      "enrichment_reputation": "malicious",
+      "containment_actions": [
+        "block_ip:198.51.100.42 (executed)",
+        "disable_account:dev_operator@app-srv-01 (executed)",
+        "create_case:alt-b0625f4a26 (executed)"
+      ],
+      "notes": "5 rapid SSH authentication failures from external attacker IP."
+    },
+    {
+      "scenario_id": "ATK-03",
+      "name": "Interactive Bash Reverse Shell (Stage 2 of Kill Chain)",
+      "expected_detection": true,
+      "detected": true,
+      "outcome": "TP",
+      "mitre_tactic": "Execution",
+      "mitre_technique": "T1059.004",
+      "source": "auditd",
+      "rule_id": "100102",
+      "severity": "critical",
+      "latency_ms": 0.032,
+      "enrichment_reputation": "malicious",
+      "containment_actions": [
+        "block_ip:198.51.100.42 (executed)",
+        "create_case:alt-b8363e2df9 (executed)"
+      ],
+      "notes": "Atomic Red Team T1059.004 simulated reverse shell via /dev/tcp."
+    },
+    {
+      "scenario_id": "ATK-04",
+      "name": "Linux Credential Dumping (/etc/shadow Read \u2014 Stage 3)",
+      "expected_detection": true,
+      "detected": true,
+      "outcome": "TP",
+      "mitre_tactic": "Credential Access",
+      "mitre_technique": "T1003.008",
+      "source": "auditd",
+      "rule_id": "100103",
+      "severity": "critical",
+      "latency_ms": 0.025,
+      "enrichment_reputation": "malicious",
+      "containment_actions": [
+        "block_ip:198.51.100.42 (executed)",
+        "disable_account:dev_operator@app-srv-01 (executed)",
+        "create_case:alt-08ac2432f2 (executed)"
+      ],
+      "notes": "Atomic Red Team T1003.008 reading /etc/shadow after initial shell."
+    },
+    {
+      "scenario_id": "ATK-05",
+      "name": "Windows LSASS Memory Access (Sysmon Event ID 10)",
+      "expected_detection": true,
+      "detected": true,
+      "outcome": "TP",
+      "mitre_tactic": "Credential Access",
+      "mitre_technique": "T1003.001",
+      "source": "sysmon",
+      "rule_id": "100103",
+      "severity": "critical",
+      "latency_ms": 0.025,
+      "enrichment_reputation": "malicious",
+      "containment_actions": [
+        "block_ip:198.51.100.42 (executed)",
+        "disable_account:jdoe@win-ws-04 (executed)",
+        "create_case:alt-aad946d241 (executed)"
+      ],
+      "notes": "Atomic Red Team T1003.001 simulated procdump targeting lsass.exe."
+    },
+    {
+      "scenario_id": "ATK-06",
+      "name": "DNS Tunneling C2 Exfiltration (High-Entropy Subdomain)",
+      "expected_detection": true,
+      "detected": true,
+      "outcome": "TP",
+      "mitre_tactic": "Command and Control",
+      "mitre_technique": "T1071.004",
+      "source": "suricata",
+      "rule_id": "900003",
+      "severity": "high",
+      "latency_ms": 0.033,
+      "enrichment_reputation": "malicious",
+      "containment_actions": [
+        "block_ip:192.0.2.155 (executed)",
+        "create_case:alt-c20b36f33c (executed)"
+      ],
+      "notes": "Encoded 44-char high-entropy subdomain query to external C2 domain."
+    },
+    {
+      "scenario_id": "ATK-07",
+      "name": "Unauthorized Cron Persistence Modification",
+      "expected_detection": true,
+      "detected": true,
+      "outcome": "TP",
+      "mitre_tactic": "Persistence",
+      "mitre_technique": "T1053.003",
+      "source": "auditd",
+      "rule_id": "100104",
+      "severity": "high",
+      "latency_ms": 0.021,
+      "enrichment_reputation": "malicious",
+      "containment_actions": [
+        "block_ip:198.51.100.42 (executed)",
+        "create_case:alt-cb20d80d68 (executed)"
+      ],
+      "notes": "Unauthorized user modifying /etc/crontab for persistence."
+    },
+    {
+      "scenario_id": "ATK-08",
+      "name": "Honeytoken Canary Credential Triggered (AI/Human Recon)",
+      "expected_detection": true,
+      "detected": true,
+      "outcome": "TP",
+      "mitre_tactic": "Credential Access",
+      "mitre_technique": "T1552.001",
+      "source": "honeytoken",
+      "rule_id": "100105",
+      "severity": "critical",
+      "latency_ms": 0.014,
+      "enrichment_reputation": "suspicious",
+      "containment_actions": [
+        "block_ip:198.51.100.99 (executed)",
+        "create_case:alt-262fed0d5d (executed)"
+      ],
+      "notes": "High-fidelity canary token accessed by external recon IP."
+    },
+    {
+      "scenario_id": "BEN-01",
+      "name": "Authorized Internal Vulnerability Scanner (FP Suppression)",
+      "expected_detection": false,
+      "detected": false,
+      "outcome": "TN",
+      "mitre_tactic": "Benign Baseline",
+      "mitre_technique": "N/A",
+      "source": "suricata",
+      "rule_id": null,
+      "severity": null,
+      "latency_ms": null,
+      "enrichment_reputation": null,
+      "containment_actions": [],
+      "notes": "Authorized internal scanner 10.10.0.10 suppressed via allowlist rule 100190."
+    },
+    {
+      "scenario_id": "BEN-02",
+      "name": "Routine System Automation Cron Update (ansible-bot)",
+      "expected_detection": false,
+      "detected": false,
+      "outcome": "TN",
+      "mitre_tactic": "Benign Baseline",
+      "mitre_technique": "N/A",
+      "source": "auditd",
+      "rule_id": null,
+      "severity": null,
+      "latency_ms": null,
+      "enrichment_reputation": null,
+      "containment_actions": [],
+      "notes": "Expected maintenance by ansible-bot excluded from cron persistence alert."
+    },
+    {
+      "scenario_id": "BEN-03",
+      "name": "Standard Corporate & OS DNS Lookups",
+      "expected_detection": false,
+      "detected": false,
+      "outcome": "TN",
+      "mitre_tactic": "Benign Baseline",
+      "mitre_technique": "N/A",
+      "source": "suricata",
+      "rule_id": null,
+      "severity": null,
+      "latency_ms": null,
+      "enrichment_reputation": null,
+      "containment_actions": [],
+      "notes": "Normal short/allowlisted DNS queries should not trigger DNS tunneling."
+    },
+    {
+      "scenario_id": "BEN-04",
+      "name": "Normal SSH Typo (2 Failed Attempts Below Threshold)",
+      "expected_detection": false,
+      "detected": false,
+      "outcome": "TN",
+      "mitre_tactic": "Benign Baseline",
+      "mitre_technique": "N/A",
+      "source": "wazuh",
+      "rule_id": null,
+      "severity": null,
+      "latency_ms": null,
+      "enrichment_reputation": null,
+      "containment_actions": [],
+      "notes": "2 failed logins within 60s stay below the 5-attempt brute-force threshold."
+    }
+  ]
+}
